@@ -1,9 +1,62 @@
-/* General Styles */
+/* Scientific Calculator - CSS Styling */
+
+:root {
+  --bg-color: #0f172a; /* Slate 900 - dark mode primary background */
+  --calc-bg: #1e293b; /* Slate 800 - high-contrast calculator body */
+
+  /* Displays */
+  --display-bg: #020617; /* Slate 950 - very dark display background */
+  --display-text-history: #94a3b8; /* Slate 400 - secondary text */
+  --display-text-current: #f8fafc; /* Slate 50 - active white text */
+
+  /* Buttons - general */
+  --btn-font-size: 1.15rem;
+  --btn-border-radius: 8px;
+  --btn-transition: all 0.15s ease-in-out;
+
+  /* Scientific buttons color */
+  --btn-sci-bg: #334155; /* Slate 700 */
+  --btn-sci-color: #cbd5e1; /* Slate 300 */
+  --btn-sci-hover: #475569; /* Slate 600 */
+  --btn-sci-active: #1e293b;
+
+  /* Standard numeric buttons */
+  --btn-num-bg: #475569; /* Slate 600 */
+  --btn-num-color: #f1f5f9; /* Slate 100 */
+  --btn-num-hover: #64748b; /* Slate 500 */
+  --btn-num-active: #334155;
+
+  /* Basic operators (+, -, *, /) */
+  --btn-operator-bg: #f97316; /* Orange 500 */
+  --btn-operator-color: #ffffff;
+  --btn-operator-hover: #ea580c; /* Orange 600 */
+  --btn-operator-active: #c2410c; /* Orange 700 */
+
+  /* Action buttons (AC, DEL) */
+  --btn-action-bg: #ef4444; /* Red 500 */
+  --btn-action-color: #ffffff;
+  --btn-action-hover: #dc2626; /* Red 600 */
+  --btn-action-active: #b91c1c; /* Red 700 */
+
+  /* Equals button (=) */
+  --btn-equals-bg: #3b82f6; /* Blue 500 */
+  --btn-equals-color: #ffffff;
+  --btn-equals-hover: #2563eb; /* Blue 600 */
+  --btn-equals-active: #1d4ed8; /* Blue 700 */
+
+  /* DEG/RAD active indicator */
+  --badge-active-bg: #10b981; /* Emerald 500 */
+  --badge-active-color: #ffffff;
+}
+
+/* Base resets */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Montserrat", sans-serif;
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
@@ -11,148 +64,305 @@ body {
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  background: #edf1f4;
+  background-color: var(--bg-color);
+  color: var(--display-text-current);
+  padding: 1rem;
+}
+
+.calculator-container {
+  width: 100%;
+  max-width: 650px;
+  display: flex;
+  justify-content: center;
 }
 
 .calculator {
-  position: relative;
-  width: 340px;
-  padding: 20px;
-  border-radius: 20px;
-  box-shadow: 15px 15px 20px rgba(0, 0, 0, 0.1), -15px -15px 20px #fffb;
-}
-
-.calculator .buttons {
-  position: relative;
-  display: grid;
-}
-
-.calculator .buttons #value {
-  position: relative;
-  grid-column: span 4;
-  user-select: none;
-  overflow: none;
+  background-color: var(--calc-bg);
   width: 100%;
-  text-align: end;
-  color: #5166d6;
-  height: 100px;
-  line-height: 100px;
-  box-shadow: inset 5px 5px 10px rgba(0, 0, 0, 0.1), inset -5px -5px 20px #fff;
-  border-radius: 10px;
-  margin-bottom: 12px;
-  padding: 0 20px;
-  font-size: 2em;
-  font-weight: 500;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4),
+              0 10px 10px -5px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-.calculator .buttons span {
-  position: relative;
-  padding: 10px;
-  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.1), -5px -5px 20px #fff;
-  margin: 10px;
-  border-radius: 10px;
+/* Header style containing branding and mode */
+.calculator-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding: 0 4px;
+}
+
+.brand-name {
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.mode-container {
+  display: flex;
+  gap: 6px;
+}
+
+.mode-badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background-color: var(--badge-active-bg);
+  color: var(--badge-active-color);
+  transition: var(--btn-transition);
+}
+
+.mode-badge.inactive {
+  background-color: #334155;
+  color: #64748b;
+}
+
+/* Display styles */
+.display {
+  background-color: var(--display-bg);
+  border-radius: 12px;
+  padding: 16px 20px;
+  text-align: right;
+  margin-bottom: 24px;
+  box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.display-history {
+  font-size: 1rem;
+  color: var(--display-text-history);
+  min-height: 1.5rem;
+  word-wrap: break-word;
+  word-break: break-all;
+  white-space: normal;
+}
+
+.display-current {
+  font-size: 2.2rem;
+  font-weight: 500;
+  color: var(--display-text-current);
+  margin-top: 8px;
+  word-wrap: break-word;
+  word-break: break-all;
+  white-space: normal;
+  line-height: 1.2;
+}
+
+/* Mobile Toggle Button for Scientific Panel (Hidden by default on Desktop) */
+.scientific-toggle-btn {
+  display: none;
+  width: 100%;
+  padding: 12px;
+  background-color: var(--btn-sci-bg);
+  color: var(--btn-sci-color);
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
   cursor: pointer;
-  user-select: none;
-  min-width: 40px;
+  margin-bottom: 16px;
+  justify-content: space-between;
+  align-items: center;
+  transition: var(--btn-transition);
+}
+
+.scientific-toggle-btn:hover {
+  background-color: var(--btn-sci-hover);
+}
+
+.scientific-toggle-btn .toggle-icon {
+  font-size: 0.8rem;
+  transition: transform 0.3s ease;
+}
+
+.scientific-toggle-btn.active .toggle-icon {
+  transform: rotate(180deg);
+}
+
+/* Layout for Keypad containing both panels */
+.keypad {
+  display: flex;
+  gap: 16px;
+}
+
+/* Panel Base layouts */
+.panel {
+  display: grid;
+  gap: 10px;
+}
+
+/* Scientific Panel: 3 Columns */
+.scientific-panel {
+  flex: 3;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* Standard Panel: 4 Columns */
+.standard-panel {
+  flex: 4;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* General Buttons */
+.btn {
+  border: none;
+  outline: none;
+  padding: 16px 8px;
+  font-size: var(--btn-font-size);
+  font-weight: 500;
+  border-radius: var(--btn-border-radius);
+  cursor: pointer;
+  transition: var(--btn-transition);
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 1.2em;
-  color: #666;
-  border: 2px solid #edf1f4;
-  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.1), -5px -5px 10px #fff;
+  text-align: center;
+  user-select: none;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
 }
 
-.calculator .buttons span:active {
-  box-shadow: inset 5px 5px 10px rgba(0, 0, 0, 0.1), inset -5px -5px 10px #fff;
-  color: #f44336;
+.btn:active {
+  transform: translateY(1px);
+  box-shadow: none;
 }
 
-.calculator .buttons span#clear {
+/* Special Button Spans */
+.btn-span-2 {
   grid-column: span 2;
-  background-color: #f44336;
-  color: #fff;
-  border: 2px solid #edf1f4;
 }
 
-.calculator .buttons span#plus {
-  grid-row: span 2;
-  background-color: #31a935;
-  color: #fff;
-  border: 2px solid #edf1f4;
+/* button color classes mapping */
+.btn-sci {
+  background-color: var(--btn-sci-bg);
+  color: var(--btn-sci-color);
+}
+.btn-sci:hover {
+  background-color: var(--btn-sci-hover);
+}
+.btn-sci:active {
+  background-color: var(--btn-sci-active);
 }
 
-.calculator .buttons span#equal {
-  grid-row: span 2;
-  background-color: #2196f3;
-  color: #fff;
-  border: 2px solid #edf1f4;
+.btn-num {
+  background-color: var(--btn-num-bg);
+  color: var(--btn-num-color);
+  font-weight: 600;
+}
+.btn-num:hover {
+  background-color: var(--btn-num-hover);
+}
+.btn-num:active {
+  background-color: var(--btn-num-active);
 }
 
-.calculator .buttons span#clear:active,
-.calculator .buttons span#plus:active,
-.calculator .buttons span#equal:active {
-  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.1), -5px -5px 10px #fff,
-    inset 5px 5px 10px rgba(0, 0, 0, 0.1);
+.btn-operator {
+  background-color: var(--btn-operator-bg);
+  color: var(--btn-operator-color);
+  font-weight: 600;
+}
+.btn-operator:hover {
+  background-color: var(--btn-operator-hover);
+}
+.btn-operator:active {
+  background-color: var(--btn-operator-active);
 }
 
-.toggleBtn {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: #555;
-  cursor: pointer;
-  border: 2px solid #edf1f4;
-  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.1), -5px -5px 10px #fff;
+.btn-action {
+  background-color: var(--btn-action-bg);
+  color: var(--btn-action-color);
+  font-weight: 600;
+}
+.btn-action:hover {
+  background-color: var(--btn-action-hover);
+}
+.btn-action:active {
+  background-color: var(--btn-action-active);
 }
 
-.dark {
-  background: #282c2f;
+.btn-equals {
+  background-color: var(--btn-equals-bg);
+  color: var(--btn-equals-color);
+  font-weight: 600;
+}
+.btn-equals:hover {
+  background-color: var(--btn-equals-hover);
+}
+.btn-equals:active {
+  background-color: var(--btn-equals-active);
 }
 
-.dark .calculator {
-  background: #33393e;
-  box-shadow: 15px 15px 20px rgba(0, 0, 0, 0.25),
-    -15px -15px 20px rgba(255, 255, 255, 0.1);
+/* Specific DEG/RAD active styling in button */
+#deg-rad-btn.rad-mode {
+  background-color: #0d9488; /* Teal 600 */
+  color: #ffffff;
 }
 
-.dark .calculator .buttons #value {
-  background: #33393e;
-  color: #eee;
-  box-shadow: inset 15px 15px 20px rgba(0, 0, 0, 0.5),
-    inset -15px -15px 20px rgba(255, 255, 255, 0.1);
+/* Responsive Breakpoints */
+@media (max-width: 640px) {
+  /* On medium/small screens, rearrange standard and scientific keypads stacked or toggled */
+  .calculator {
+    padding: 16px;
+  }
+
+  .display {
+    margin-bottom: 16px;
+    min-height: 85px;
+    padding: 12px 16px;
+  }
+
+  .display-current {
+    font-size: 1.8rem;
+  }
+
+  .keypad {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* Show scientific panel toggle */
+  .scientific-toggle-btn {
+    display: flex;
+  }
+
+  /* Scientific panel hidden by default on mobile unless active */
+  .scientific-panel {
+    display: none;
+    grid-template-columns: repeat(3, 1fr);
+    animation: slideDown 0.25s ease-out forwards;
+  }
+
+  .scientific-panel.show {
+    display: grid;
+  }
 }
 
-.dark .calculator .buttons span {
-  color: #eee;
-  border: 2px solid #333;
-  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.25),
-    -5px -5px 10px rgba(255, 255, 255, 0.1);
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.dark .calculator .buttons span:active {
-  box-shadow: inset 5px 5px 10px rgba(0, 0, 0, 0.25),
-    inset -5px -5px 10px rgba(255, 255, 255, 0.1);
-}
-
-.dark .calculator .buttons span#clear,
-.dark .calculator .buttons span#plus,
-.dark .calculator .buttons span#equal {
-  border: solid 2px #333;
-}
-
-.dark .calculator .buttons span#clear:active,
-.dark .calculator .buttons span#plus:active,
-.dark .calculator .buttons span#equal:active {
-  box-shadow: inset 5px 5px 10px rgba(0, 0, 0, 0.1);
-}
-
-.dark .toggleBtn {
-  background: #edf1f4;
-  border: 2px solid #333;
-  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.25),
-    -5px -5px 10px rgba(255, 255, 255, 0.25);
+@media (max-width: 360px) {
+  .btn {
+    padding: 12px 6px;
+    font-size: 1rem;
+  }
+  .display-current {
+    font-size: 1.5rem;
+  }
 }
