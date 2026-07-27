@@ -1,39 +1,89 @@
 <!DOCTYPE html>
-<html lang="en" >
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title> Calculator Light/Dark</title>
-  <link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500&amp;display=swap'><link rel="stylesheet" href="./style.css">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scientific Calculator</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="./style.css">
 </head>
-<body>
-<!-- partial:index.partial.html -->
-<div class="toggleBtn"></div>
-<div class="calculator">
-  <div class="buttons">
-    <h2 id="value"></h2>
-    <span id="clear">Clear</span>
-    <span>/</span>
-    <span>*</span>
-    <span>7</span>
-    <span>8</span>
-    <span>9</span>
-    <span>-</span>
-    <span>4</span>
-    <span>5</span>
-    <span>6</span>
-    <span id="plus">+</span>
-    <span>1</span>
-    <span>2</span>
-    <span>3</span>
-    <span>0</span>
-    <span>00</span>
-    <span>.</span>
-    <span id="equal">=</span>
-  </div>
-</div>
-<!-- partial -->
-  <script  src="./script.js"></script>
+<body class="dark">
+  <div class="calculator-container">
+    <div class="calculator">
+      <!-- Top header with branding and Mode Indicator -->
+      <div class="calculator-header">
+        <span class="brand-name">SCIENTIFIC</span>
+        <div class="mode-container">
+          <span class="mode-badge" id="deg-indicator">DEG</span>
+          <span class="mode-badge inactive" id="rad-indicator">RAD</span>
+        </div>
+      </div>
 
+      <!-- Dual-Line Display -->
+      <div class="display">
+        <div class="display-history" id="display-history"></div>
+        <div class="display-current" id="display-current">0</div>
+      </div>
+
+      <!-- Mobile toggle for scientific panel -->
+      <button class="scientific-toggle-btn" id="scientific-toggle-btn">
+        <span>Scientific Panel</span>
+        <span class="toggle-icon">▼</span>
+      </button>
+
+      <!-- Button Grid divided into two sections -->
+      <div class="keypad">
+        <!-- Scientific Panel (3 Columns) -->
+        <div class="panel scientific-panel" id="scientific-panel">
+          <button class="btn btn-sci" data-action="toggle-mode" id="deg-rad-btn" title="Toggle Degrees / Radians">DEG/RAD</button>
+          <button class="btn btn-sci" data-action="sin" title="Sine">sin</button>
+          <button class="btn btn-sci" data-action="cos" title="Cosine">cos</button>
+
+          <button class="btn btn-sci" data-action="tan" title="Tangent">tan</button>
+          <button class="btn btn-sci" data-action="log" title="Logarithm (base 10)">log</button>
+          <button class="btn btn-sci" data-action="ln" title="Natural Logarithm (base e)">ln</button>
+
+          <button class="btn btn-sci" data-action="power2" title="Square (x²)">x²</button>
+          <button class="btn btn-sci" data-action="power3" title="Cube (x³)">x³</button>
+          <button class="btn btn-sci" data-action="powerY" title="Power (xʸ)">xʸ</button>
+
+          <button class="btn btn-sci" data-action="sqrt" title="Square Root (√)">√</button>
+          <button class="btn btn-sci" data-action="factorial" title="Factorial (x!)">x!</button>
+          <button class="btn btn-sci" data-action="const-pi" title="Pi (π)">π</button>
+
+          <button class="btn btn-sci" data-action="const-e" title="Euler's Constant (e)">e</button>
+          <button class="btn btn-sci" data-action="left-paren" title="Open Parenthesis">(</button>
+          <button class="btn btn-sci" data-action="right-paren" title="Close Parenthesis">)</button>
+        </div>
+
+        <!-- Standard Panel (4 Columns) -->
+        <div class="panel standard-panel">
+          <button class="btn btn-action btn-clear btn-span-2" data-action="clear" title="Clear All (Escape)">AC</button>
+          <button class="btn btn-action btn-delete" data-action="delete" title="Backspace (Backspace)">DEL</button>
+          <button class="btn btn-operator" data-action="operator" data-val="/" title="Divide">/</button>
+
+          <button class="btn btn-num" data-action="num" data-val="7">7</button>
+          <button class="btn btn-num" data-action="num" data-val="8">8</button>
+          <button class="btn btn-num" data-action="num" data-val="9">9</button>
+          <button class="btn btn-operator" data-action="operator" data-val="*" title="Multiply">*</button>
+
+          <button class="btn btn-num" data-action="num" data-val="4">4</button>
+          <button class="btn btn-num" data-action="num" data-val="5">5</button>
+          <button class="btn btn-num" data-action="num" data-val="6">6</button>
+          <button class="btn btn-operator" data-action="operator" data-val="-" title="Subtract">-</button>
+
+          <button class="btn btn-num" data-action="num" data-val="1">1</button>
+          <button class="btn btn-num" data-action="num" data-val="2">2</button>
+          <button class="btn btn-num" data-action="num" data-val="3">3</button>
+          <button class="btn btn-operator" data-action="operator" data-val="+" title="Add">+</button>
+
+          <button class="btn btn-num btn-zero btn-span-2" data-action="num" data-val="0">0</button>
+          <button class="btn btn-num" data-action="num" data-val=".">.</button>
+          <button class="btn btn-equals" data-action="equals" id="equals-btn" title="Calculate (Enter)">=</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="./script.js"></script>
 </body>
 </html>
